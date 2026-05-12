@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop - AN WORLD CLOTHINGS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <span class="logo-text">AN WORLD</span>
+          <span class="logo-sub">CLOTHINGS</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html" class="active">Shop</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="#" class="cart-icon" id="cartIcon"
+              ><span class="cart-count">0</span>🛍️</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Shop Header -->
+    <section class="shop-header">
+      <h1>Our Collection</h1>
+      <p>Curated pieces for every style and season</p>
+    </section>
+
+    <!-- Filters -->
+    <section class="shop-container">
+      <div class="filters-sidebar">
+        <h3>Filter</h3>
+        <div class="filter-group">
+          <label>Category</label>
+          <div class="filter-options">
+            <label
+              ><input type="checkbox" value="men" onchange="filterProducts()" />
+              Men</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                value="women"
+                onchange="filterProducts()"
+              />
+              Women</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                value="accessories"
+                onchange="filterProducts()"
+              />
+              Accessories</label
+            >
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Price Range</label>
+          <input
+            type="range"
+            min="0"
+            max="500000"
+            id="priceRange"
+            onchange="filterProducts()"
+            style="width: 100%"
+          />
+          <p id="priceDisplay">₦0 - ₦500,000</p>
+        </div>
+        <button class="reset-filters" onclick="resetFilters()">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-section">
+        <div class="sort-bar">
+          <label>Sort by:</label>
+          <select onchange="sortProducts(this.value)">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+        <div class="products-grid" id="productsGrid">
+          <!-- Products will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About</h4>
+          <p>
+            AN WORLD CLOTHINGS brings you premium fashion for every occasion.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p>📍 Nigeria</p>
+          <p>📧 info@anworld.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AN WORLD CLOTHINGS. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="handleCheckout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Product Modal -->
+    <div class="product-modal" id="productModal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+        <div class="modal-body">
+          <div class="modal-image">
+            <img id="modalImage" src="" alt="" />
+          </div>
+          <div class="modal-details">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <p class="modal-price" id="modalPrice"></p>
+            <div class="size-selector">
+              <label>Size:</label>
+              <select id="sizeSelect">
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </div>
+            <div class="quantity-selector">
+              <label>Quantity:</label>
+              <input
+                type="number"
+                id="quantityInput"
+                min="1"
+                max="10"
+                value="1"
+              />
+            </div>
+            <button class="add-to-cart-btn" onclick="addProductToCart()">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AN WORLD - Premium Clothing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <span class="logo-text">AN WORLD</span>
+          <span class="logo-sub">CLOTHINGS</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="#" class="cart-icon" id="cartIcon"
+              ><span class="cart-count">0</span>🛍️</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Elevate Your Style</h1>
+        <p class="hero-subtitle">
+          Discover our curated collection of premium clothing
+        </p>
+        <a href="products.html" class="cta-button">Explore Collection</a>
+      </div>
+      <div class="hero-background"></div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured">
+      <div class="section-header">
+        <h2>Featured Collection</h2>
+        <p>Handpicked essentials for the modern wardrobe</p>
+      </div>
+      <div class="products-grid" id="featuredProducts">
+        <!-- Products will be loaded here -->
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+      <div class="why-container">
+        <div class="why-item">
+          <div class="why-icon">✨</div>
+          <h3>Premium Quality</h3>
+          <p>Crafted with the finest materials for lasting comfort and style</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🌍</div>
+          <h3>Global Style</h3>
+          <p>Contemporary designs inspired by international fashion trends</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💎</div>
+          <h3>Luxury Aesthetic</h3>
+          <p>Each piece is carefully curated for sophistication and elegance</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🚀</div>
+          <h3>Fast Delivery</h3>
+          <p>Quick and reliable shipping to get your order when you need it</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <h2>Stay in the Loop</h2>
+      <p>Get exclusive access to new collections and special offers</p>
+      <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit" class="subscribe-btn">Subscribe</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About</h4>
+          <p>
+            AN WORLD CLOTHINGS brings you premium fashion for every occasion.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p>📍 Nigeria</p>
+          <p>📧 info@anworld.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AN WORLD CLOTHINGS. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="handleCheckout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

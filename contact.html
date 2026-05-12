@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - AN WORLD CLOTHINGS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <span class="logo-text">AN WORLD</span>
+          <span class="logo-sub">CLOTHINGS</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li>
+            <a href="#" class="cart-icon" id="cartIcon"
+              ><span class="cart-count">0</span>🛍️</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Contact Header -->
+    <section class="contact-header">
+      <h1>Get in Touch</h1>
+      <p>
+        We'd love to hear from you. Send us a message and we'll respond as soon
+        as possible.
+      </p>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content">
+      <div class="contact-info-grid">
+        <div class="contact-info-card">
+          <span class="info-icon">📍</span>
+          <h3>Location</h3>
+          <p>Nigeria</p>
+        </div>
+        <div class="contact-info-card">
+          <span class="info-icon">📧</span>
+          <h3>Email</h3>
+          <p><a href="mailto:info@anworld.com">info@anworld.com</a></p>
+        </div>
+        <div class="contact-info-card">
+          <span class="info-icon">📱</span>
+          <h3>Phone</h3>
+          <p><a href="tel:+234800000000">+234 (800) 000-0000</a></p>
+        </div>
+        <div class="contact-info-card">
+          <span class="info-icon">⏰</span>
+          <h3>Hours</h3>
+          <p>Mon - Fri: 9AM - 6PM WAT<br />Sat: 10AM - 4PM WAT</p>
+        </div>
+      </div>
+
+      <div class="contact-form-section">
+        <h2>Send us a Message</h2>
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+        <p class="form-message" id="formMessage"></p>
+      </div>
+
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h4>What is your return policy?</h4>
+          <p>
+            We offer a 14-day return policy on all items in their original
+            condition with tags attached.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>How long does shipping take?</h4>
+          <p>
+            Standard delivery typically takes 3-5 business days. Express options
+            are available at checkout.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>Do you offer international shipping?</h4>
+          <p>
+            Currently, we ship within Nigeria. International shipping coming
+            soon!
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>Are there any discounts for bulk orders?</h4>
+          <p>
+            Yes! Contact us for wholesale pricing and special bulk order rates.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I track my order?</h4>
+          <p>
+            You'll receive a tracking number via email once your order ships.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>What payment methods do you accept?</h4>
+          <p>
+            We accept all major payment methods including debit cards, credit
+            cards, and mobile money.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About</h4>
+          <p>
+            AN WORLD CLOTHINGS brings you premium fashion for every occasion.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p>📍 Nigeria</p>
+          <p>📧 info@anworld.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AN WORLD CLOTHINGS. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="handleCheckout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
